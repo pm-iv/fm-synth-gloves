@@ -5,6 +5,7 @@
 // Based on https://randomnerdtutorials.com/get-change-esp32-esp8266-mac-address-arduino/#set-esp32-mac-address,
 //          https://randomnerdtutorials.com/esp-now-many-to-one-esp32/
 
+
 #include <Arduino.h>
 #include <WiFi.h>
 #include <esp_wifi.h>
@@ -29,21 +30,20 @@ typedef struct struct_message {
 } struct_message;
 
 struct_message myData;
-
-struct_message board1;
+struct_message rightHand;
 
 void onData(const uint8_t* mac_addr, const uint8_t* incomingData, int len) {
   memcpy(&myData, incomingData, sizeof(myData));
-  board1.id = myData.id;
+  rightHand.id = myData.id;
 
-  board1.accel.x = myData.accel.x;
-  board1.accel.y = myData.accel.y;
-  board1.accel.z = myData.accel.z;
-  board1.gyro.x  = myData.gyro.x;
-  board1.gyro.y  = myData.gyro.y;
-  board1.gyro.z  = myData.gyro.z;
+  rightHand.accel.x = myData.accel.x;
+  rightHand.accel.y = myData.accel.y;
+  rightHand.accel.z = myData.accel.z;
+  rightHand.gyro.x  = myData.gyro.x;
+  rightHand.gyro.y  = myData.gyro.y;
+  rightHand.gyro.z  = myData.gyro.z;
 
-  board1.temperature = myData.temperature;
+  rightHand.temperature = myData.temperature;
 }
 
 void setup(void) {
@@ -72,6 +72,8 @@ void setup(void) {
   Serial.println(WiFi.macAddress());
 }
 
+
+//====================
 void loop(void) {
   /**
   Serial.print("NEW MAC ADDRESS: ");
@@ -80,16 +82,16 @@ void loop(void) {
   Serial.println("-------------------------");
 
   Serial.println("Accelerometer (g)");
-  Serial.print("X: ");    Serial.print(board1.accel.x, 3);
-  Serial.print("  Y: ");  Serial.print(board1.accel.y, 3);
-  Serial.print("  Z: ");  Serial.println(board1.accel.z, 3);
+  Serial.print("X: ");    Serial.print(rightHand.accel.x, 3);
+  Serial.print("  Y: ");  Serial.print(rightHand.accel.y, 3);
+  Serial.print("  Z: ");  Serial.println(rightHand.accel.z, 3);
 
   Serial.println("Gyroscope (deg/s)");
-  Serial.print("X: ");    Serial.print(board1.gyro.x, 3);
-  Serial.print("  Y: ");  Serial.print(board1.gyro.y, 3);
-  Serial.print("  Z: ");  Serial.println(board1.gyro.z, 3);
+  Serial.print("X: ");    Serial.print(rightHand.gyro.x, 3);
+  Serial.print("  Y: ");  Serial.print(rightHand.gyro.y, 3);
+  Serial.print("  Z: ");  Serial.println(rightHand.gyro.z, 3);
 
   Serial.print("Temperature: ");
-  Serial.print(board1.temperature, 1);
+  Serial.print(rightHand.temperature, 1);
   Serial.println(" °C");
 }

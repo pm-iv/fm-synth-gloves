@@ -1,7 +1,6 @@
 /* CICS256: Make
  * Arduino 101
-  */
-
+ */
 // Based on https://randomnerdtutorials.com/get-change-esp32-esp8266-mac-address-arduino/#set-esp32-mac-address,
 //          https://randomnerdtutorials.com/esp-now-many-to-one-esp32/
 
@@ -10,7 +9,7 @@
 #include <esp_now.h> // Our method of wireless communication.
 #include <Wire.h>
 
-#define BOARD_ID 1 // Should be different for each minor board.
+#define BOARD_ID 2 // Should be different for each minor board.
 #define MPU_ADDR 0x68
 
 #define K 7 // Queue size.
